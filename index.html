@@ -169,7 +169,92 @@
 </head>
 
 <body class="min-h-screen bg-beacon-sagebase text-beacon-text antialiased selection:bg-beacon-secondary selection:text-beacon-text">
+<style>
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
 
+  .serif-title {
+    font-family: "Playfair Display", serif;
+  }
+
+  /* December promotional banner */
+  .december-promo {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 2px solid #C7B4D6;
+    background-color: #563968;
+    color: #FFFFFF;
+  }
+
+  /*
+    Animate a decorative background layer instead of the text,
+    keeping the offer readable throughout the animation.
+  */
+  .december-promo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      rgba(199, 180, 214, 0.32),
+      rgba(199, 180, 214, 0.04),
+      rgba(199, 180, 214, 0.32)
+    );
+    opacity: 0.25;
+    animation: december-promo-pulse 2.4s ease-in-out 2;
+  }
+
+  .december-promo-link {
+    position: relative;
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 18px 24px;
+    color: #FFFFFF;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .december-promo-text {
+    max-width: 1100px;
+    font-size: clamp(16px, 2.2vw, 23px);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.025em;
+  }
+
+  .december-promo-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .december-promo-link:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: -6px;
+  }
+
+  @keyframes december-promo-pulse {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .december-promo::before {
+      animation: none;
+    }
+  }
+</style>
   <!-- Header -->
   <header class="border-b border-beacon-border bg-beacon-sagebase">
     <nav
